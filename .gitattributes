@@ -1,0 +1,4 @@
+# This is a prompt/config-based skill, not a shell project.
+# Override GitHub linguist to reflect the actual content.
+*.md linguist-detectable=true
+*.sh linguist-detectable=false
