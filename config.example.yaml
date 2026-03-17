@@ -1,0 +1,140 @@
+# ============================================
+# AI News Radar — Configuration
+# ============================================
+# Copy this file to config.yaml and customize.
+#
+# Priority: config.yaml > USER.md > built-in defaults
+# If a setting exists here, it overrides USER.md.
+# If neither is set, built-in defaults apply.
+# ============================================
+
+
+# --- Output Settings ---
+
+# Language for the digest output
+# Supported: "en", "zh", "es", "pt", "ja", "ko", "ar", "fr", "de"
+language: "en"
+
+# Delivery channel for automated digests
+# Options: "feishu", "telegram", "email", "whatsapp", "slack"
+delivery: "feishu"
+
+# Feishu webhook URL (required if delivery is "feishu")
+# Create a custom bot in your Feishu group: Group Settings > Bots > Add Bot > Custom Bot
+# Keep this secret — config.yaml is gitignored.
+# feishu_webhook: "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_TOKEN"
+
+# Summary depth per news item
+# "brief"    → 1 sentence per item (fastest read, lowest tokens)
+# "standard" → 2-3 sentences with context (recommended)
+# "deep"     → Full paragraph with analysis and implications
+depth: "standard"
+
+# Number of top stories to highlight at the top of the digest
+top_stories: 5
+
+# Maximum total items across all categories
+max_items: 20
+
+
+# --- Data Sources ---
+
+sources:
+  # Web search: uses your agent's search tool (Brave, Tavily, etc.)
+  # This is the primary and required source.
+  web_search: true
+
+  # Twitter/X: requires x-twitter skill installed and configured
+  # Enable in V1.1+ when x-twitter integration is ready
+  twitter: false
+
+
+# --- Classification ---
+
+# Base categories (always active, cannot be disabled):
+#   🏗️ AI Infrastructure
+#   🧠 LLM & Foundation Models
+#   🛠️ AI Applications & Products
+#   🛡️ AI Safety, Policy & Regulation
+#   💰 AI Ventures & Investments
+
+# Dynamic categories: auto-generated from USER.md
+# If USER.md mentions your industry/interests, the agent creates
+# 2-3 "AI for X" categories automatically.
+# Set to false to disable auto-generation.
+dynamic_categories: true
+
+# Custom categories: manually defined, supplement base + dynamic
+# These take priority over auto-generated ones if names conflict.
+custom_categories:
+  # Uncomment and edit to add custom categories:
+  # - name: "AI for Finance"
+  #   emoji: "💹"
+  #   keywords: ["quant trading", "robo-advisor", "fintech AI", "credit scoring"]
+  #
+  # - name: "AI for Healthcare"
+  #   emoji: "🏥"
+  #   keywords: ["medical AI", "drug discovery", "clinical trials", "FDA AI"]
+  #
+  # - name: "AI for Energy"
+  #   emoji: "⚡"
+  #   keywords: ["grid optimization", "smart energy", "carbon AI"]
+
+
+# --- Scoring Weights ---
+# Adjust how the LLM scores news items during curation.
+# Each dimension is scored 0 to its max value.
+# Increase a weight to prioritize that dimension.
+
+scoring:
+  multi_source_coverage: 3   # max 3 — items covered by multiple sources
+  timeliness: 2              # max 2 — recency bonus
+  impact: 3                  # max 3 — significance of the event
+  user_relevance: 3          # max 3 — match with USER.md profile
+  category_balance: 3        # max 3 — diversity across categories
+
+
+# --- Search Configuration ---
+# Additional keywords for web search beyond default AI terms.
+# Useful for niche interests within AI.
+
+extra_search_terms: []
+  # Examples:
+  # - "humanoid robots 2026"
+  # - "sovereign AI Middle East"
+  # - "AI agent framework open source"
+
+
+# --- Feedback & Learning ---
+
+feedback:
+  # Weekly check-in: agent asks which categories/topics you want more/less of
+  # Responses are saved back to this config file as keyword weight adjustments
+  weekly_checkin: true
+
+  # Day of week for the check-in prompt (if weekly_checkin is true)
+  checkin_day: "Monday"
+
+
+# --- Schedule ---
+# Used by HEARTBEAT.md or cron integration
+
+schedule:
+  daily: "09:00"           # Digest delivery time (24h, agent timezone)
+  weekly_day: "Monday"     # Day for weekly trend bonus section
+
+
+# --- Advanced ---
+
+# Pre-score threshold: items below this score from prescore.sh are discarded
+# Range: 1-10. Lower = more items pass through (more tokens). Higher = stricter.
+prescore_threshold: 3
+
+# Max search queries per run (each query ≈ 3K input tokens)
+max_search_queries: 8
+
+# Show pipeline stats in digest footer (collected → pre-scored → curated)
+show_stats: true
+
+# Show token estimate in digest footer
+show_token_count: true

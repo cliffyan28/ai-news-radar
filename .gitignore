@@ -1,0 +1,13 @@
+# User-specific configuration (contains personal preferences)
+config.yaml
+
+# macOS
+.DS_Store
+
+# Editor
+*.swp
+*.swo
+*~
+
+# Temp files from pipeline runs
+/tmp/
